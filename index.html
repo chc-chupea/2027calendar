@@ -2205,14 +2205,14 @@ function drawReceiptNumber(mode, rects){
   ctx.restore();
 }
 
-function drawNewspaperLogo(mode){
+function drawNewspaperLogo(mode, rects){
   if(!newspaperLogo || !newspaperLogo.complete || !newspaperLogo.naturalWidth) return;
 
   ctx.save();
 
-  // カレンダー全体の右下角。日付にかぶらない下余白内に配置。
+  // 受付番号と同じ下端基準で右下に配置。
   const right = mode.paper === 'A4' ? 38 : 56;
-  const bottom = mode.paper === 'A4' ? 18 : 28;
+  const baseline = rects.footer.y + rects.footer.h / 2;
   const maxW = mode.paper === 'A4' ? 250 : 360;
   const maxH = mode.paper === 'A4' ? 52 : 76;
 
@@ -2224,7 +2224,7 @@ function drawNewspaperLogo(mode){
   const h = newspaperLogo.naturalHeight * scale;
 
   const x = mode.w - right - w;
-  const y = mode.h - bottom - h;
+  const y = baseline - h;
 
   ctx.drawImage(newspaperLogo, x, y, w, h);
   ctx.restore();
@@ -2240,7 +2240,7 @@ function draw(){
   drawYearTitle(mode, rects);
   drawMonths(mode, rects);
   drawReceiptNumber(mode, rects);
-  drawNewspaperLogo(mode);
+  drawNewspaperLogo(mode, rects);
 }
 
 function downloadPng(){
